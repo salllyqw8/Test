@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>괴물은 역사를 기억한다</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;background:#111;color:#eee}
+button{font:inherit}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(circle at 50% 35%,#40352d,#171513 55%,#0b0b0b)}
+.hero h1{font-size:clamp(42px,8vw,90px);margin:0 0 15px;letter-spacing:-4px}
+.hero p{font-size:18px;color:#bbb;margin:0 0 45px}
+.start{border:1px solid #aaa;background:#eee;color:#111;padding:14px 34px;border-radius:4px;cursor:pointer}
+#app{display:none;min-height:100vh}
+.top{position:sticky;top:0;z-index:10;background:rgba(17,17,17,.94);backdrop-filter:blur(12px);border-bottom:1px solid #333;padding:18px 5vw;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:700;cursor:pointer}
+.back{background:none;color:#aaa;border:0;cursor:pointer}
+main{max-width:1200px;margin:auto;padding:45px 5vw 80px}
+h2{font-size:38px;margin:0 0 10px}.desc{color:#aaa;margin-bottom:35px}
+.regions{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.region{padding:30px 20px;background:#1b1b1b;border:1px solid #333;border-radius:10px;cursor:pointer;text-align:left;transition:.2s}
+.region:hover{transform:translateY(-4px);border-color:#777}
+.region b{font-size:22px}.region span{display:block;color:#888;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:#1b1b1b;border:1px solid #333;border-radius:10px;padding:30px;cursor:pointer}
+.card:hover{border-color:#aaa}
+.tag{font-size:12px;color:#999;letter-spacing:1px}.card h3{font-size:28px;margin:12px 0}.card p{color:#aaa;line-height:1.6}
+.detail{max-width:900px;margin:auto}
+.detail-header{border-bottom:1px solid #444;padding-bottom:28px;margin-bottom:28px}
+.detail-header h2{font-size:48px}
+.section{margin:28px 0;padding:25px;background:#191919;border-left:3px solid #777;border-radius:0 8px 8px 0}
+.section h3{margin-top:0;font-size:18px}.section p{line-height:1.8;color:#ccc}
+.source{font-size:13px;color:#999;margin-top:12px}
+.caution{border-left-color:#b68b5b}.modern{border-left-color:#777}
+.compare{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.compare div{background:#1b1b1b;border:1px solid #333;padding:18px;border-radius:8px}
+.compare b{display:block;margin-bottom:8px}.compare span{color:#aaa;font-size:14px}
+@media(max-width:800px){.regions,.compare{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}}
+@media(max-width:500px){.regions,.compare{grid-template-columns:1fr}.detail-header h2{font-size:38px}}
+</style>
+
+<style>
+:root{--bg:#0b0b0b;--panel:#151515;--line:#303030;--text:#f3f3f3;--muted:#a4a4a4}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{min-height:100%;background:var(--bg);overscroll-behavior:none}
+button,.region,.card{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hero{min-height:100svh;padding:28px 22px;padding-top:max(28px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.hero h1{font-size:clamp(38px,11vw,72px);line-height:1.05;letter-spacing:-3px}
+.hero p{font-size:16px;line-height:1.6}
+.start{min-height:52px;padding:0 30px;font-weight:600}
+.top{padding:14px 18px;padding-top:max(14px,env(safe-area-inset-top));min-height:58px}
+.logo{font-size:15px}
+.back{padding:10px 4px;font-size:14px}
+main{padding:30px 18px max(55px,env(safe-area-inset-bottom))}
+h2{font-size:31px;letter-spacing:-1.5px}
+.desc{font-size:15px;line-height:1.7}
+.regions{grid-template-columns:1fr 1fr;gap:10px}
+.region{min-height:128px;padding:22px 17px;border-radius:12px;display:flex;flex-direction:column;justify-content:center}
+.region b{font-size:20px}
+.region span{font-size:13px;margin-top:7px}
+.cards{grid-template-columns:1fr;gap:12px}
+.card{padding:24px 20px;min-height:150px;border-radius:12px}
+.card h3{font-size:25px;margin:10px 0 8px}
+.card p{font-size:14px;line-height:1.65}
+.detail-header h2{font-size:39px;line-height:1.15;word-break:keep-all}
+.section{margin:16px 0;padding:21px 18px;border-radius:0 10px 10px 0}
+.section h3{font-size:16px}
+.section p{font-size:15px;line-height:1.85;word-break:keep-all}
+@media(max-width:380px){
+ .regions{grid-template-columns:1fr}
+ .region{min-height:105px}
+ .hero h1{font-size:37px}
+}
+</style>
+<script>
+document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
+</script>
+
+</head>
+<body>
+
+<section class="hero" id="home">
+  <div>
+    <h1>괴물은 역사를 기억한다</h1>
+    <p>사료로 읽는 동아시아의 괴이적 존재들</p>
+    <button class="start" onclick="showRegions()">전시 시작</button>
+  </div>
+</section>
+
+<div id="app">
+<header class="top">
+  <div class="logo" onclick="showRegions()">괴물은 역사를 기억한다</div>
+  <button class="back" onclick="showRegions()">지역 선택</button>
+</header>
+<main id="content"></main>
+</div>
+
+<script>
+const data={
+중국:[
+{title:"《산해경》",sub:"고대 중국의 지리·신화적 문헌",source:"《산해경》",context:"산과 강, 지역, 이국적인 나라와 다양한 이상 생물 등을 기록한 고대 중국의 문헌입니다. 현실의 지리와 상상적 세계가 함께 나타납니다.",meaning:"이 문헌은 단순한 괴물 도감이라기보다 고대인이 세계와 자연, 낯선 지역과 인간 바깥의 존재를 어떻게 이해하고 상상했는지를 보여주는 자료로 볼 수 있습니다.",modern:"현대에는 동아시아 신화와 괴이한 존재를 연구하거나 시각문화·게임·소설 등의 소재로 활용되는 고전 문헌으로 재해석됩니다.",caution:"《산해경》에 등장하는 존재를 모두 실제 목격담이나 실제 생물에 대한 기록으로 해석해서는 안 됩니다."},
+{title:"도철(饕餮)",sub:"탐욕과 욕망을 상징하는 괴이적 존재",source:"《좌전》, 《여씨춘추》 등",context:"도철이라는 이름은 고대 문헌에서 확인되며, 특히 《여씨춘추》에서는 끝없는 식욕과 탐욕을 가진 존재로 묘사됩니다.",meaning:"문헌 속 도철은 지나친 욕망과 탐욕을 경계하는 상징으로 해석할 수 있습니다.",modern:"상나라~서주 청동기의 괴이한 동물 얼굴 문양은 현대에 흔히 '도철문'이라고 부릅니다. 다만 문헌 속 도철과 청동기 문양의 동일성은 역사적으로 단정할 수 없습니다.",caution:"청동기의 동물 얼굴 무늬가 처음부터 문헌 속 도철을 표현했다는 증거가 확실한 것은 아닙니다. '도철문'이라는 명칭 역시 후대의 명명입니다."}
+],
+한국:[
+{title:"해태(獬豸)",sub:"법과 정의, 감찰의 상징",source:"《조선왕조실록》 및 조선시대 관복 제도",context:"해치는 전통적으로 시비를 가리고 옳고 그름을 판단하는 능력을 가진 신수로 설명됩니다. 조선에서는 관료제와 관복의 상징 체계에서도 활용되었습니다.",meaning:"상상의 신수가 법과 감찰이라는 국가의 제도적 질서를 상징하는 존재로 활용된 사례입니다.",modern:"오늘날에는 궁궐과 도시의 상징, 석상과 캐릭터 등으로 친숙하게 재해석되고 있습니다.",caution:"현대의 해치 이미지와 조선시대의 해치 상징을 동일한 모습이나 의미로 단순화해서는 안 됩니다."},
+{title:"인면조(人面鳥)",sub:"사람의 얼굴을 가진 새",source:"고구려 고분벽화, 특히 덕흥리 고분",context:"고구려 고분벽화에는 사람의 얼굴을 한 새가 등장하며, 덕흥리 고분의 사례에는 '천추'와 '만세'라는 명칭이 확인됩니다.",meaning:"오늘날 기괴해 보인다는 이유만으로 고구려인에게도 괴물이었다고 볼 수 없습니다. 장수와 불멸을 상징하는 존재로 이해할 수 있는 자료입니다.",modern:"2018 평창동계올림픽 개회식에서 고구려 고분벽화의 인면조에서 영감을 받은 현대적 캐릭터가 등장하면서 대중에게 널리 알려졌습니다.",caution:"현대의 인면조 캐릭터와 고구려 벽화 속 존재를 완전히 같은 이미지라고 설명해서는 안 됩니다."}
+],
+일본:[
+{title:"아마비에(アマビエ)",sub:"질병과 재난을 둘러싼 에도시대의 괴이한 존재",source:"1846년 와판 《肥後国海中の怪》",context:"1846년 히고국의 바다에 나타난 존재가 자신을 아마비에라고 밝히고 풍년과 질병의 유행을 예언했다는 내용이 기록되어 있습니다. 자신의 모습을 그려 사람들에게 보여주라고도 전합니다.",meaning:"질병·재난·예언·이미지의 복제와 민간매체가 결합된 사례로 볼 수 있습니다.",modern:"코로나19 시기에 일본에서 다시 주목받으며 감염병과 재난을 상징하는 이미지로 재해석되었습니다.",caution:"아마비에가 코로나19를 예언했다는 설명은 역사적 근거가 없습니다. 정확히는 에도시대의 질병·재난 관련 이미지가 현대의 감염병 상황에서 재해석된 것입니다."},
+{title:"스토쿠텐구(崇徳天狗)",sub:"역사적 인물에서 원령 전승으로",source:"《보원물어》, 《태평기》 등 중세 문헌",context:"스토쿠 상황은 실제 역사 인물로, 1156년 호겐의 난에서 패배한 뒤 유배되었습니다. 이후 중세 문헌과 전승에서 원령으로 기억되는 과정이 나타납니다.",meaning:"정치적 패배와 죽음이 사후의 원령 전승과 결합하면서 역사적 인물이 초자연적 존재로 변화하는 사례입니다.",modern:"오늘날에는 일본의 원령·천구 전승을 다루는 문화콘텐츠에서 자주 재해석되는 역사적 소재입니다.",caution:"스토쿠 상황이 실제로 천구가 되었다는 의미가 아닙니다. 역사적 인물에 대한 후대의 원령·천구 전승 형성 과정을 살펴보는 것이 핵심입니다."}
+],
+동남아시아:[
+{title:"가루다(Garuda)",sub:"인도계 종교문화가 동남아시아에서 재해석된 존재",source:"앙코르 시대의 조각·부조 등",context:"가루다는 인도계 힌두교·불교 문화와 관련된 신화적 존재입니다. 동남아시아에서는 종교문화의 전파 과정에서 수용되어 현지 문화와 결합했습니다.",meaning:"외부에서 전래된 신화적 존재가 동남아시아의 종교·왕권·미술과 결합해 새로운 의미를 얻은 사례입니다.",modern:"동남아시아 여러 국가의 국가·왕실 상징과 대중문화에서도 다양한 형태로 재해석되고 있습니다.",caution:"가루다를 동남아시아에서 독자적으로 탄생한 괴물이라고 설명해서는 안 됩니다."},
+{title:"나가(Nāga)",sub:"물과 보호, 종교적 세계관의 상징",source:"앙코르 시대 건축·조각·불교미술",context:"나가는 인도계 종교문화에서 전승된 뱀 또는 뱀과 유사한 신성한 존재입니다. 앙코르 문화에서는 건축과 조각에 적극적으로 표현되었습니다.",meaning:"나가는 단순한 뱀 괴물이 아니라 물·보호·풍요·종교 등의 의미와 연결되는 신성한 존재로 이해할 수 있습니다.",modern:"앙코르 유적과 동남아시아의 전통미술을 소개하는 문화콘텐츠에서 중요한 시각적 모티프로 활용됩니다.",caution:"나가를 단순히 악의 괴물로 규정해서는 안 됩니다. 지역과 시대에 따라 의미가 달라질 수 있습니다."}
+]
+};
+
+function showRegions(){
+document.getElementById("home").style.display="none";
+document.getElementById("app").style.display="block";
+document.getElementById("content").innerHTML=`
+<h2>동아시아를 탐색하세요</h2>
+<p class="desc">지역을 선택하면 그곳의 괴이적 존재와 역사자료를 살펴볼 수 있습니다.</p>
+<div class="regions">
+${Object.keys(data).map(r=>`<div class="region" onclick="showCards('${r}')"><b>${r}</b><span>${data[r].length}개의 소재</span></div>`).join("")}
+</div>`;
+}
+function showCards(region){
+document.getElementById("content").innerHTML=`
+<h2>${region}</h2>
+<p class="desc">역사자료를 중심으로 살펴보는 ${region}의 괴이적 존재들</p>
+<div class="cards">${data[region].map((x,i)=>`
+<div class="card" onclick="showDetail('${region}',${i})">
+<div class="tag">HISTORICAL SOURCE</div><h3>${x.title}</h3><p>${x.sub}</p>
+</div>`).join("")}</div>`;
+}
+function showDetail(region,i){
+const x=data[region][i];
+document.getElementById("content").innerHTML=`
+<div class="detail">
+<div class="detail-header"><div class="tag">${region}</div><h2>${x.title}</h2><p class="desc">${x.sub}</p></div>
+<div class="section"><h3>① 실제 역사자료</h3><p>${x.source}</p></div>
+<div class="section"><h3>② 사료 읽기 · 역사적 맥락</h3><p>${x.context}</p></div>
+<div class="section"><h3>③ 당시의 의미</h3><p>${x.meaning}</p></div>
+<div class="section modern"><h3>④ 현대적 재해석</h3><p>${x.modern}</p></div>
+<div class="section caution"><h3>⑤ 사료 주의사항</h3><p>${x.caution}</p></div>
+</div>`;
+}
+showRegions();
+</script>
+</body>
+</html>
